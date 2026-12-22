@@ -1,0 +1,9 @@
+name: sitemap
+version: 0.2.0
+description: "Writes sitemap.xml for search engines when a website is built, and adds a ::: sitemap block that lists every page"
+after-build: [bash, ./sitemap-xml.sh]
+blocks:
+  sitemap:
+    void: true
+    options: [folder, strip]
+    run: [bash, ./sitemap.sh]
