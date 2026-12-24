@@ -40,7 +40,7 @@ After `orna build <folder>`, the plugin lists every built `.html` page in `sitem
     url: https://example.com
   ```
 
-- Pages with `seo: robots: noindex` are left out, and so are pages with no address at all. The build output says how many.
+- Pages with `seo: robots: noindex` and the `404.html` page are left out, and so are pages with no address at all. The build output says how many.
 - If no page has an address, no `sitemap.xml` is written.
 
 Then add the sitemap to your `robots.txt`:

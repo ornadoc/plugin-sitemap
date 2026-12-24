@@ -17,7 +17,9 @@ start="$root${folder:+/$folder}"
 title_of() {
   awk 'NR == 1 && /^---[ \t]*$/ { fm = 1; next }
        fm && /^---[ \t]*$/ { fm = 0; next }
-       fm && /^title:/ { sub(/^title:[ \t]*/, ""); gsub(/^["\047]|["\047][ \t]*$/, ""); print; exit }
+       fm && /^title:/ { sub(/^title:[ \t]*/, "")
+         if (/^["\047]/) sub(/["\047][ \t]+#([ \t][^"\047]*)?$/, ""); else sub(/[ \t]+#([ \t].*)?$/, "") # a comment
+         gsub(/^["\047]|["\047][ \t]*$/, ""); print; exit }
        !fm && /^# / { sub(/^# +/, ""); print; exit }' "$1"
 }
 
@@ -35,6 +37,7 @@ fi
 
 prev=()
 while IFS= read -r rel; do
+  [[ -z "$folder" && "$rel" =~ ^404\.(orna|md)$ ]] && continue # the "not found" page
   dir=$(dirname "$rel")
   parts=()
   [[ "$dir" != "." ]] && IFS=/ read -ra parts <<<"$dir"
